@@ -1,0 +1,118 @@
+% Journal paper (target: EPJC) based on the analysis note in ../h_ww_4l_note.
+%
+% Layout and fonts follow the author's PhD thesis (../../Thesis/thesis.tex):
+% 12pt, A4, 1-inch margins, Times (newtxtext/newtxmath), bold maths in headings.
+% Class: article (single column).
+\documentclass[12pt,a4paper]{article}
+
+% Set to \showlinenumberstrue for review line numbers.
+\newif\ifshowlinenumbers
+\showlinenumbersfalse
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\usepackage{placeins}
+\usepackage{subcaption}
+\captionsetup[subfigure]{font=footnotesize}
+\usepackage{xcolor}
+\graphicspath{{figures/}}
+\usepackage{xspace}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxmath}
+\usepackage{bm}
+\usepackage{tikz-feynman}
+\tikzfeynmanset{compat=1.0.0}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+]{hyperref}
+\usepackage{orcidlink}
+\ifshowlinenumbers
+  \usepackage[left,mathlines]{lineno}
+\fi
+
+\input{macros}
+
+% As in the thesis: make inline mathematics bold inside \textbf{...}.
+\let\originaltextbf\textbf
+\renewcommand{\textbf}[1]{{\boldmath\originaltextbf{#1}}}
+% As in the thesis: bold mathematics in section headings (the table-of-contents
+% entries keep regular mathematics).
+\makeatletter
+\let\paper@sect\@sect
+\def\@sect#1#2#3#4#5#6[#7]#8{%
+  \paper@sect{#1}{#2}{#3}{#4}{#5}{#6}[#7]{{\boldmath #8}}}
+\let\paper@ssect\@ssect
+\def\@ssect#1#2#3#4#5{%
+  \paper@ssect{#1}{#2}{#3}{#4}{{\boldmath #5}}}
+\makeatother
+
+% TODO: final title to be agreed. Placeholder taken from the note's title.
+\title{Precision measurements of the Higgs boson decays in $e^{+}e^{-}\!\to Z(\ell\ell)H$
+  with $H\!\to WW^{*}\!\to \ell\nu\ell\nu$ at the FCC-ee}
+
+% Authors, ORCIDs, e-mails and affiliations copied from the note.
+% Corresponding author: Gadi Ninio (agreed 2026-12-06).
+% TODO: MIT is in Cambridge, MA; the note says "Boston".
+\author{%
+  \begin{tabular}{c}
+    {\large
+      Gadi Ninio\,\orcidlink{0000-0003-4014-7253}$^{1,*}$ \quad
+      Jan Eysermans\,\orcidlink{0000-0001-6483-7123}$^{2}$ \quad
+      Liron Barak\,\orcidlink{0000-0002-3436-2726}$^{1}$} \\[0.8em]
+    {\small $^{1}$Tel Aviv University, Tel Aviv-Yafo, Israel} \\
+    {\small $^{2}$Massachusetts Institute of Technology, Boston, USA} \\[0.6em]
+    {\footnotesize $^{*}$Corresponding author:
+      \href{mailto:gadininio@tauex.tau.ac.il}{gadininio@tauex.tau.ac.il}} \\
+    {\footnotesize
+      \href{mailto:jan.eysermans@cern.ch}{jan.eysermans@cern.ch} \quad
+      \href{mailto:lironbarak1@tauex.tau.ac.il}{lironbarak1@tauex.tau.ac.il}}
+  \end{tabular}%
+}
+\date{}
+
+\begin{document}
+\ifshowlinenumbers
+  \linenumbers
+\fi
+\maketitle
+
+\begin{abstract}
+% TODO: abstract to be written once the sections are agreed.
+[Abstract placeholder.]
+\end{abstract}
+
+\tableofcontents
+
+\input{sections/introduction}
+\input{sections/detector_samples}
+\input{sections/event_selection}
+\input{sections/multivariate_analysis}
+\input{sections/results}
+\input{sections/conclusions}
+
+% TODO: acknowledgements / funding -- not in the note.
+\section*{Acknowledgements}
+[Placeholder.]
+
+% TODO: EPJC declarations (data availability, code availability, ...) -- not in the note.
+\section*{Declarations}
+[Placeholder.]
+
+\appendix
+\input{sections/appendix_cutflows}
+
+\bibliographystyle{unsrturl}
+\bibliography{refs}
+
+\end{document}

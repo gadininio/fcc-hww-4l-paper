@@ -1,0 +1,39 @@
+# LaTeX build output (latexmk writes to build/, see latexmkrc)
+build/
+*.aux
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.vrb
+*.tdo
+*.xdv
+*.dvi
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*-blx.bib
+*.spl
+
+# Generated PDF in the root (the build copy lives in build/)
+/main.pdf
+
+# OS / editor
+.DS_Store
+*.code-workspace
+.vscode/

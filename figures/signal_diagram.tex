@@ -1,0 +1,48 @@
+% Leading-order signal diagram: e+e- -> ZH, Z -> ll, H -> WW* -> lnulnu.
+% Adapted from the Higgsstrahlung diagram in the note
+% (../h_ww_4l_note/figures/higgs_production_diagrams.tex); decay legs added.
+% Manual vertex placement, so it compiles with pdflatex (no LuaTeX graph layout).
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.0,transform shape]
+    \begin{feynman}
+      % Production: e+e- -> Z* -> ZH
+      \vertex (em) at (-2.6, 1.3) {\(e^-\)};
+      \vertex (ep) at (-2.6,-1.3) {\(e^+\)};
+      \vertex (ann) at (-1.5, 0);
+      \vertex (hzz) at (0, 0);
+      % Z -> l+ l-
+      \vertex (zdec) at (1.2, 1.2);
+      \vertex (zlm) at (2.4, 1.9) {\(\ell^-\)};
+      \vertex (zlp) at (2.4, 0.6) {\(\ell^+\)};
+      % H -> W W*
+      \vertex (hdec) at (1.2,-1.0);
+      \vertex (wp) at (2.4,-0.4);
+      \vertex (wm) at (2.4,-1.8);
+      % W -> l+ nu, W* -> l- nubar
+      \vertex (wplep) at (3.6, 0.0) {\(\ell^+\)};
+      \vertex (wpnu) at (3.6,-0.75) {\(\nu_\ell\)};
+      \vertex (wmlep) at (3.6,-1.45) {\(\ell^-\)};
+      \vertex (wmnu) at (3.6,-2.2) {\(\bar{\nu}_\ell\)};
+      \diagram* {
+        (em) -- [fermion] (ann),
+        (ep) -- [anti fermion] (ann),
+        (ann) -- [boson, edge label=\(Z^*\)] (hzz),
+        (hzz) -- [boson, edge label=\(Z\)] (zdec),
+        (zdec) -- [fermion] (zlm),
+        (zdec) -- [anti fermion] (zlp),
+        (hzz) -- [scalar, edge label'=\(H\)] (hdec),
+        (hdec) -- [boson, edge label=\(W\)] (wp),
+        (hdec) -- [boson, edge label'=\(W^*\)] (wm),
+        (wp) -- [anti fermion] (wplep),
+        (wp) -- [fermion] (wpnu),
+        (wm) -- [fermion] (wmlep),
+        (wm) -- [anti fermion] (wmnu),
+      };
+    \end{feynman}
+  \end{tikzpicture}
+  \caption{Leading-order Feynman diagram of the signal process,
+    $e^+e^-\to ZH$ with $Z\to\ell^+\ell^-$ and $H\to WW^*\to\ell\nu\ell\nu$
+    ($\ell=e,\mu$).}
+  \label{fig:signal-diagram}
+\end{figure}
