@@ -1,6 +1,51 @@
 % samples
-% Section file (to be written).
+% Source: note sections/samples.tex and appendices/mc_sample_details.tex (generators, background
+% cross sections and topologies). Signal samples described uniformly (see CLAUDE.md).
 \section{Simulated samples}
 \label{sec:samples}
 
-% TODO: not written yet.
+The analysis uses centrally produced Monte Carlo samples from the FCC-ee
+\textit{winter2023} campaign. Samples at $\sqrt{s}=240$ and 365~GeV are
+normalised to integrated luminosities of \lumiab{10.8} and \lumiab{3.12},
+respectively, using the theoretical production cross sections and branching
+fractions. The signal samples and the purely leptonic background samples are
+generated with \whiz~\cite{Kilian:2007gr} interfaced to
+\py{6}~\cite{Sjostrand:2006za} for decays, parton showering and
+hadronisation, while the inclusive \ZZ, \WW and \ttbar samples are generated
+with \py{8}~\cite{Sjostrand:2014zea}. All samples are processed through the
+fast simulation of the IDEA detector described in
+Section~\ref{sec:detector-response}.
+
+The signal is Higgsstrahlung, $e^+e^-\to ZH$, with $Z\to e^+e^-$ or
+$\mu^+\mu^-$ and $H\to WW^*\to\ell\nu\ell\nu$ ($\ell=e,\mu$). The signal
+samples, $e^+e^-\to e^+e^-H$ and $e^+e^-\to\mu^+\mu^-H$ with \HWW,
+referred to as the electron and muon channels according to the $Z$-boson
+decay, are filtered at generator level to retain events in which both $W$ bosons decay
+to an electron or a muon. At 365~GeV, the electron-channel sample also
+contains the $ZZ$-fusion contribution and its interference with
+Higgsstrahlung, which are treated in Section~\ref{sec:event-selection}.
+Since the measurement targets the Higgsstrahlung process, the muon-channel
+sample is used as the pure-\ZH reference for both leptonic $Z$-decay
+channels, assuming lepton universality. The corresponding effective
+signal cross sections are approximately $0.137$ and $0.083$~fb at 240 and
+365~GeV, respectively, which yield approximately 1482 and 260 expected signal
+events. The resulting \textit{ultimate precisions}, defined as the
+statistical limits assuming 100\% signal acceptance and no background
+contribution, are approximately \errTwoU and \errThU, respectively.
+
+The effective signal cross sections are several orders of magnitude smaller
+than the inclusive background cross sections: $16.4$ ($10.7$)~pb for \WW
+and $1.36$ ($0.64$)~pb for \ZZ at 240 (365)~GeV, with an additional
+$0.80$~pb \ttbar contribution at 365~GeV. The dominant background is \ZZ
+production, in particular $ZZ\to\ell\ell\tau\tau$ with both $\tau$ leptons
+decaying leptonically, which yields four charged leptons and genuine missing
+momentum. The \WW process produces four reconstructed leptons when, e.g., both
+$W$ bosons decay leptonically and a radiated photon converts into an
+additional $e^+e^-$ pair, or, when one or both $W$ bosons decay hadronically,
+through semileptonic heavy-flavour decays in association with a photon
+conversion. At 365~GeV, \ttbar events can contribute when both $W$
+bosons decay leptonically and either both $b$ quarks undergo semileptonic
+decays, $b\to c\ell\nu$, or a radiated photon converts into an additional
+lepton pair. Inclusive $e^+e^-\to e^+e^-$ and $\mu^+\mu^-$ samples are also
+considered, but no events survive the four-lepton requirement, and they are
+not discussed further.

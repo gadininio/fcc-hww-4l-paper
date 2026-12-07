@@ -41,6 +41,8 @@
 - Channel notation (decided 2026-12-06): "Z(xx)H, H→WW*→…", e.g. $Z(\ell\ell)H$, $H\to WW^*\to\ell\nu\ell\nu$;
   $Z(q\bar{q})H$, $H\to WW^*\to4q$; $Z(\nu\bar{\nu})H$; $Z(\mu\mu)H$. Use $q\bar{q}$ (not jj) and
   $4q$ (not W(jj)W(jj)); charged-lepton pairs without charges ($\ell\ell$, $\mu\mu$).
+- "Electron channel" / "muon channel" refer to the Z-boson decay (Z→ee / Z→μμ), defined in
+  Section 3 (decided 2026-12-07). Don't use "channel" for the four-lepton flavour categories.
 - No `glossaries` package (decided 2026-12-06): spell out acronyms by hand at first use
   (e.g. "boosted decision tree (BDT)"), then use the short form.
 
