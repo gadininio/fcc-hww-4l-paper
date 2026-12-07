@@ -14,7 +14,8 @@
   The Springer sn-jnl class was tried and rejected (page area too small, user disliked the font);
   svjour3 is not installed. Don't switch class without asking.
   - Keep the table of contents (\tableofcontents after the abstract).
-- Appendices: only one, holding the two cutflow tables (Appendix "Cutflow tables").
+- Appendices: only two. Appendix A holds the two cutflow tables; Appendix B holds the selected
+  BDT-input distributions after the full selection (note App. E, the two 9-panel figures only).
   All other material from the note's appendices is left out or condensed into the main
   text — ask me when unsure.
 
