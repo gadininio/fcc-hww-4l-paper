@@ -14,9 +14,9 @@ Planned floats: 7 figures and 2 tables in the body, plus 2 tables in Appendix A 
 - **Fig. 1** (new): ZH signal diagram, e⁺e⁻→Z*→ZH, Z→ℓℓ, H→WW*→ℓνℓν (TikZ, adapted from the
   note's Higgsstrahlung diagram).
 
-## 2. The IDEA detector — `sections/detector.tex`
-- The detector design as proposed, without the simulation: which capabilities matter for this
-  channel (tracking, e/μ identification, hermeticity for missing momentum); the tracking system
+## 2. The IDEA detector — `sections/idea.tex`
+- The detector design as proposed, without the simulation, kept general (no reference to this
+  analysis or to which capabilities matter for it): the tracking system
   (vertex detector, drift chamber, silicon wrapper, 2 T solenoid); the crystal ECAL and
   dual-readout calorimeter; the muon system. Numbers as in the note (layers, radii, 1.6% X₀,
   30%/√E, etc.), kept to what is relevant to this analysis. [sec idea_detector_simulation §2.1]
@@ -32,7 +32,7 @@ Planned floats: 7 figures and 2 tables in the body, plus 2 tables in Appendix A 
 - Background topologies in one short paragraph: ZZ→ℓℓττ; WW with photon conversions or
   semileptonic heavy-flavour decays; tt̄ with b→cℓν. [sec samples, App mc_sample_details]
 
-## 4. Detector response — `sections/detector_response.tex`
+## 4. Detector response — `sections/response.tex`
 - Fast simulation: Delphes with the winter2023 IDEA card, and how it differs from the current
   IDEA concept (vertex-detector geometry, solenoid placement); the parameterised response
   (propagation, efficiencies, smearing). [sec idea_detector_simulation §2.2]
@@ -40,7 +40,7 @@ Planned floats: 7 figures and 2 tables in the body, plus 2 tables in Appendix A 
   tracking efficiency 1 in acceptance; particle-flow collection; definitions of p_miss, E_miss,
   m_miss. [sec idea_detector_simulation §2.2]
 
-## 5. Event reconstruction and selection — `sections/event_selection.tex`
+## 5. Event reconstruction and selection — `sections/selections.tex`
 - 5.1 Preselection: exactly 4 leptons with p > 5 GeV, two opposite-sign pairs, ≥1 same-flavour
   pair, lepton-momentum windows at each energy; at 365 GeV, ISO_ℓ < 3.0 (rejects 86% of tt̄,
   keeps 93% of signal). **Fig. 2**: log₁₀ ISO of ℓ₄ at 365 GeV. [sec preselection]
@@ -58,7 +58,7 @@ Planned floats: 7 figures and 2 tables in the body, plus 2 tables in Appendix A 
   selection (4 panels), with one sentence each on the ISR high-mass tail and the low-mass tail
   from the massless p_miss assumption. [sec event_selection, App cutflows]
 
-## 6. Multivariate classification — `sections/multivariate_analysis.tex`
+## 6. Multivariate classification — `sections/mva.tex`
 - XGBoost BDT, one per energy; trained on statistically independent signal and ZZ samples
   (ZZ only); depth 5, learning rate 0.20, ≤350 trees, early stopping, 70/20/10 split.
   No training-event counts. [sec multivariate_analysis, App multivariate_classification]
@@ -81,12 +81,12 @@ Planned floats: 7 figures and 2 tables in the body, plus 2 tables in Appendix A 
 - Short summary of method and results; outlook: multiclass classifier with dedicated
   ZZ-fusion samples, b-jet veto at 365 GeV. [sec conclusions, sec results]
 
-## Appendix A. Cutflow tables — `sections/appendix_cutflows.tex`
+## Appendix A. Cutflow tables — `appendices/app_cutflows.tex`
 - 240 and 365 GeV cutflows: yields only (no S/√(S+B) column, no per-cut efficiencies in
   parentheses); the "Total efficiency" and "Composition" rows are kept. With those removed
   they should fit in portrait. [App cutflows]
 
-## Appendix B. Distributions of BDT input variables — `sections/appendix_kinematics.tex`
+## Appendix B. Distributions of BDT input variables — `appendices/app_kinematics.tex`
 - Selected BDT input distributions after the full selection: one figure per energy, 9 panels each
   (m_ℓℓ, ΔR(ℓZ1,ℓZ2), p_ℓℓ, m_ℓW1ℓW2, ΔR(ℓW1,ℓW2), p_WW*, ΔR(Z→ℓℓ,WW*), m_miss, E_miss).
   One or two sentences of text, without the note's interpretive paragraphs. The

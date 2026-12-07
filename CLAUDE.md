@@ -75,6 +75,8 @@
   "characterised", "minimise", "analyse". The note uses -ize and has American slips such as
   "favorable"; convert them when taking text over. Exceptions: proper names and software or
   option names keep their own spelling.
+- Section 2 (IDEA detector) is a general description of the detector concept; it does not
+  refer to this study or say which capabilities matter for it (decided 2026-12-07).
 - Terminology: "stage" refers only to FCC-ee as the electron–positron stage of the FCC.
   For the energy points, say FCC-ee "operates/is planned to operate at √s = 240/365 GeV",
   "the 240 GeV run/dataset", never "the 240 GeV stage".
