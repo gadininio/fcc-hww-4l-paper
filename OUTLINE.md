@@ -21,7 +21,17 @@ Planned floats: 7 figures and 2 tables in the body, plus 2 tables in Appendix A 
   dual-readout calorimeter; the muon system. Numbers as in the note (layers, radii, 1.6% X₀,
   30%/√E, etc.), kept to what is relevant to this analysis. [sec idea_detector_simulation §2.1]
 
-## 3. Simulated samples — `sections/samples.tex`
+## 3. Detector response — `sections/response.tex`
+- Fast simulation: Delphes with the winter2023 IDEA card, and how it differs from the current
+  IDEA concept (vertex-detector geometry, solenoid placement); the parameterised response
+  (propagation, efficiencies, smearing). [sec idea_detector_simulation §2.2]
+- Reconstructed objects: e/μ identification from generator-level identity, flat 99% efficiency,
+  tracking efficiency 1 in acceptance; particle-flow collection; definitions of p_miss, E_miss,
+  m_miss. [sec idea_detector_simulation §2.2]
+- Lepton isolation ISO_ℓ defined here (hollow cone 0.1 < ΔR < 0.5, from the PF collection);
+  the ISO_ℓ < 3.0 cut itself is applied in 5.1. [sec preselection]
+
+## 4. Simulated samples — `sections/samples.tex`
 - Samples in the text (replacing note Table 7): generators (Whizard+Pythia 6 / Pythia 8);
   signal samples described once for both energies: generator-level filter keeping events where
   both W bosons decay to e or μ (no per-energy sample types, no generated cross sections, no
@@ -31,14 +41,6 @@ Planned floats: 7 figures and 2 tables in the body, plus 2 tables in Appendix A 
   → statistical-only precision 2.60%/6.20%. [sec samples]
 - Background topologies in one short paragraph: ZZ→ℓℓττ; WW with photon conversions or
   semileptonic heavy-flavour decays; tt̄ with b→cℓν. [sec samples, App mc_sample_details]
-
-## 4. Detector response — `sections/response.tex`
-- Fast simulation: Delphes with the winter2023 IDEA card, and how it differs from the current
-  IDEA concept (vertex-detector geometry, solenoid placement); the parameterised response
-  (propagation, efficiencies, smearing). [sec idea_detector_simulation §2.2]
-- Reconstructed objects: e/μ identification from generator-level identity, flat 99% efficiency,
-  tracking efficiency 1 in acceptance; particle-flow collection; definitions of p_miss, E_miss,
-  m_miss. [sec idea_detector_simulation §2.2]
 
 ## 5. Event reconstruction and selection — `sections/selections.tex`
 - 5.1 Preselection: exactly 4 leptons with p > 5 GeV, two opposite-sign pairs, ≥1 same-flavour

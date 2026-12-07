@@ -1,6 +1,46 @@
-% detector_response
-% Section file (to be written).
+% response
+% Source: note sections/idea_detector_simulation.tex, Sec. 2.2 (Reconstructed objects and detector
+% response: fast simulation, electrons and muons, missing momentum).
 \section{Detector response}
 \label{sec:detector-response}
 
-% TODO: not written yet.
+The detector response is modelled with \textsc{Delphes}~\cite{deFavereau:2013fsa},
+a framework for the parameterised fast simulation of generic collider
+detectors, using the IDEA card of the \texttt{winter2023} FCC-ee
+configuration~\cite{FCCConfig:IDEA-winter2023}. This configuration differs
+from the current IDEA concept described in Section~\ref{sec:detector} in
+details of the vertex-detector geometry and in the placement of the solenoid
+relative to the calorimeters.
+
+Stable generated particles are passed through an ordered sequence of
+parameterised response modules. Charged particles are first propagated through
+the 2~T magnetic field. Particles are then retained or discarded according to
+the geometric acceptance and the parameterised reconstruction efficiencies,
+and the kinematic properties of the retained particles are smeared according
+to the expected vertex, tracking and calorimetric resolutions. The resulting
+tracks and energy deposits are finally passed to the reconstruction
+algorithms that provide the physics objects used in the analysis.
+
+Electrons and muons are identified using the generator-level particle
+identity associated with each reconstructed charged-particle track. The track
+parameters are smeared using a covariance model derived from the expected
+vertex-detector and drift-chamber resolutions. Within the detector
+acceptance, the tracking efficiency is set to unity, and a flat
+identification efficiency of 99\% is assumed for both electrons and muons.
+
+The particle-flow (PF) collection comprises the reconstructed charged
+particles, including the identified electrons and muons, together with photons
+and neutral hadrons. It is used to compute the lepton isolation and the
+missing momentum. The isolation of a lepton, $\mathrm{ISO}_\ell$, is defined
+as the sum of the momenta of all reconstructed particles within a hollow cone
+$0.1<\Delta R<0.5$ around the lepton, divided by the lepton momentum, where
+$\Delta R=\sqrt{(\Delta\eta)^2+(\Delta\phi)^2}$, with $\eta$ the pseudorapidity
+and $\phi$ the azimuthal angle.
+% TODO: the note does not define Delta R; confirm the analysis uses (eta, phi) and not
+% (theta, phi) or rapidity, for both the isolation cone and the Delta R selection cuts.
+The missing-momentum vector is the negative vector sum of the momenta of all PF candidates,
+$\vec{p}_{\mathrm{miss}}=-\sum_i\vec{p}_i$, the missing energy is defined as
+$\Emiss=\sqrt{s}-\sum_i E_i$, and the missing mass as
+$m_{\mathrm{miss}}=\sqrt{E_{\mathrm{miss}}^2-|\vec{p}_{\mathrm{miss}}|^2}$.
+Since the nominal initial-state three-momentum at an $e^+e^-$ collider is
+zero, all three components of the momentum imbalance can be exploited.
