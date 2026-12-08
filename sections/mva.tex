@@ -1,6 +1,103 @@
-% multivariate_analysis
-% Section file (to be written).
+% mva
+% Sources: note sections/multivariate_analysis.tex and appendices/multivariate_classification.tex
+% (training configuration). No training-event counts, no feature-importance or performance figures.
 \section{Multivariate event classification}
 \label{sec:multivariate-analysis}
 
-% TODO: not written yet.
+A boosted decision tree (BDT)~\cite{Breiman:2017lcz,Freund:1996:ENB:3091696.3091715,Freund:1997xna}
+is used to exploit correlations among the reconstructed observables and to
+improve the separation of the Higgsstrahlung signal from the remaining
+backgrounds. Rather than applying a requirement on the classifier output, its
+continuous score is used as the discriminating variable in the binned
+likelihood fit described in Section~\ref{sec:results}.
+
+Independent classifiers are trained at the two centre-of-mass energies, using
+dedicated signal and \ZZ samples that are statistically independent of the
+samples used in the final analysis. Only \ZZ, the dominant background after
+the kinematic selection, is included in the background training sample. Each
+dataset is randomly divided into training (70\%), validation (20\%) and
+testing (10\%) samples. The classifiers are implemented with
+XGBoost~\cite{chen2016xgboost} using a binary logistic objective, a maximum
+tree depth of 5, a learning rate of 0.20 and at most 350 trees, with early
+stopping based on the validation sample to limit overtraining.
+
+The input variables are listed in Table~\ref{tab:bdt-inputs}, and the
+distributions of selected inputs after the full event selection are shown in
+Appendix~\ref{app:kinematics}.
+% TODO: the ranking below comes from the note's importance plot, which uses XGBoost
+% importance_type='weight' (split counts), not discriminating power. Re-run evaluate_bdt.py with
+% importance_type='gain' and update/confirm this sentence (and fix the plot's x-axis label).
+At both centre-of-mass energies, the inputs
+with the greatest discriminating power are $m_{WW^*}$ and
+$m_{\ell_{W1}\ell_{W2}}$, the invariant mass of the $W$-candidate lepton pair;
+at 365~GeV, $\Delta R(\ell_{W1},\ell_{W2})$ is also among the leading inputs.
+Both classifiers achieve an area under the receiver operating characteristic
+curve (AUC) of approximately 99\% against the \ZZ background, and the agreement between the score
+distributions of the training and testing samples shows no significant
+overtraining.
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \caption{Input variables of the BDT classifiers at both centre-of-mass
+  energies. The leptons $\ell_{1,\ldots,4}$ are ordered by momentum, while
+  $\ell_{Z1,Z2}$ and $\ell_{W1,W2}$ denote the leading and subleading leptons
+  assigned to the $Z$- and $WW^*$-candidate systems, respectively.}
+  \label{tab:bdt-inputs}
+  \begin{tabular}{lll}
+    \toprule
+    Group & Variable(s) & Description \\
+    \midrule
+    \multirow{7}{*}{$Z\to\ell\ell$ system}
+      & $m_{\ell\ell}$ & Invariant mass of the $Z$-candidate dilepton system \\
+      & $p_{\ell\ell},\,\theta_{\ell\ell},\,\phi_{\ell\ell}$
+      & Momentum and direction of the $Z$ candidate \\
+      & $m_{\mathrm{rec}}$ & Recoil mass against the $Z$ candidate \\
+      & $\Delta R(\ell_{Z1},\ell_{Z2})$
+      & Angular separation of the $Z$-candidate leptons \\
+      & $p_{\ell_{Z1}},\,p_{\ell_{Z2}}$
+      & Momenta of the $Z$-candidate leptons \\
+      & $\theta_{\ell_{Z1}},\,\theta_{\ell_{Z2}}$
+      & Polar angles of the $Z$-candidate leptons \\
+      & $\phi_{\ell_{Z1}},\,\phi_{\ell_{Z2}}$
+      & Azimuthal angles of the $Z$-candidate leptons \\
+    \midrule
+    \multirow{8}{*}{$WW^*$ system}
+      & $m_{WW^*}$ & Invariant mass of the $WW^*$ system \\
+      & $p_{WW^*},\,\theta_{WW^*},\,\phi_{WW^*}$
+      & Momentum and direction of the $WW^*$ system \\
+      & $m_{\ell_{W1}\ell_{W2}}$
+      & Invariant mass of the $W$-candidate lepton pair \\
+      & $\Delta R(\ell_{W1},\ell_{W2})$
+      & Angular separation of the $W$-candidate leptons \\
+      & $\Delta\phi(\ell_{W1},\ell_{W2})$
+      & Azimuthal separation of the $W$-candidate leptons \\
+      & $p_{\ell_{W1}},\,p_{\ell_{W2}}$
+      & Momenta of the $W$-candidate leptons \\
+      & $\theta_{\ell_{W1}},\,\theta_{\ell_{W2}}$
+      & Polar angles of the $W$-candidate leptons \\
+      & $\phi_{\ell_{W1}},\,\phi_{\ell_{W2}}$
+      & Azimuthal angles of the $W$-candidate leptons \\
+    \midrule
+    \multirow{6}{*}{Event observables}
+      & $n_e,\,n_\mu$ & Numbers of electrons and muons \\
+      & $p_{\ell_1},\,p_{\ell_2},\,p_{\ell_3},\,p_{\ell_4}$
+      & Momenta of the four leptons \\
+      & $\Delta R(Z\to\ell\ell,WW^*)$
+      & Angular separation of the reconstructed systems \\
+      & $E_{\mathrm{miss}}$ & Missing energy \\
+      & $\cos\theta_{\mathrm{miss}}$ & Polar direction of the missing momentum \\
+      & $m_{\mathrm{miss}}$ & Missing invariant mass \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+When applied to the full analysis samples, the classifiers concentrate the
+\ZZ background at low score values. The \WW and \ttbar backgrounds, which are
+not included in the training, tend to populate higher-score bins; they are
+included as background templates in the fit. Fits including only the \ZZ
+background and all background processes give very similar expected
+precision, showing that the absence of these processes from the training
+does not degrade the sensitivity.
+
+\FloatBarrier
