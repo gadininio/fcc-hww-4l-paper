@@ -1,6 +1,305 @@
-% event_selection
-% Section file (to be written).
+% selections
+% Sources: note sections/preselection.tex, event_reconstruction.tex, signal_decomposition.tex,
+% event_selection.tex; recoil-mass equation from note sections/introduction.tex; one sentence from
+% appendices/further_vbf_suppression.tex. Cutflow tables are in Appendix A.
 \section{Event reconstruction and selection}
 \label{sec:event-selection}
 
-% TODO: not written yet.
+\subsection{Preselection}
+\label{sec:preselection}
+
+Events are required to contain exactly four leptons with
+momentum $p>5$~GeV, forming two oppositely charged lepton pairs with at least
+one same-flavour pair. The four leptons are ordered by decreasing momentum and
+denoted $\ell_1$, $\ell_2$, $\ell_3$ and $\ell_4$. Loose requirements are
+applied to the lepton momenta: $20<p_{\ell_1}<85$~GeV, $10<p_{\ell_2}<80$~GeV,
+$10<p_{\ell_3}<80$~GeV and $5<p_{\ell_4}<75$~GeV at 240~GeV, and
+$20<p_{\ell_1}<165$~GeV, $10<p_{\ell_2}<160$~GeV, $5<p_{\ell_3}<150$~GeV and
+$5<p_{\ell_4}<150$~GeV at 365~GeV, where the kinematic spectra are harder.
+% Relative to the preceding requirements, they retain 99.6\% (100.0\%) of the
+% signal and 38.9\% (87.0\%) of the background at 240 (365)~GeV.
+
+At 365~GeV, the \ttbar background is suppressed by requiring
+$\mathrm{ISO}_\ell<3.0$, i.e.\ $\log_{10}(\mathrm{ISO}_\ell)<0.48$, for each of
+the four leptons. This requirement rejects 86\% of the \ttbar contribution
+while retaining 93\% of the signal. The separation is clearest for the
+softest lepton, shown in Figure~\ref{fig:lepton4-iso-365}, since in \ttbar
+events this lepton often originates from a semileptonic heavy-flavour decay
+and is accompanied by nearby hadronic activity.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.58\linewidth]{365/medium3_full_20261018_110604/ll/lep3_iso_log_cut2.pdf}
+  \caption{Distribution of $\log_{10}(\mathrm{ISO}_{\ell_4})$, the logarithm
+  of the isolation of the fourth lepton, at $\sqrt{s}=365$~GeV. All
+  preselection requirements other than the lepton isolation and momentum
+  requirements are applied. A value of $10^{-10}$ is added to the isolation
+  to represent zero-isolation entries on the logarithmic scale.}
+  \label{fig:lepton4-iso-365}
+\end{figure}
+
+\subsection{Lepton pairing}
+\label{sec:pairing}
+
+Two of the four leptons are assigned to the $Z$-boson candidate and the
+remaining two to the $WW^*$ candidate. The $Z$-candidate leptons, ordered by
+momentum, are denoted $\ell_{Z1}$ and $\ell_{Z2}$, and their four-momentum
+sum defines the dilepton system, with energy $E_{\ell\ell}$, momentum
+$\vec{p}_{\ell\ell}$ and invariant mass \mll. The recoil mass is computed from
+the nominal centre-of-mass energy and the dilepton four-momentum,
+\begin{equation}
+  m_{\mathrm{rec}}^2
+  = (\sqrt{s}-E_{\ell\ell})^2-|\vec{p}_{\ell\ell}|^2
+  = s+m_{\ell\ell}^2-2\sqrt{s}E_{\ell\ell}.
+  \label{eq:recoil-mass}
+\end{equation}
+The remaining leptons, $\ell_{W1}$ and $\ell_{W2}$, combined with the
+missing four-momentum -- formed from $\vec{p}_{\mathrm{miss}}$
+with the invariant mass set to zero -- define the $WW^*$ system, whose invariant mass is
+denoted \mWW.
+
+The $Z$-candidate pair is chosen as the same-flavour pair that minimises
+\begin{equation}
+  \chi^2 = (1-f)\,(m_{\ell\ell}-m_Z)^2 + f\,(m_{\mathrm{rec}}-m_H)^2,
+  \label{eq:chi2}
+\end{equation}
+with $m_Z=91.2$~GeV and $m_H=125$~GeV~\cite{ParticleDataGroup:2024cfk}, and a weight factor $f\in[0,1]$ that
+controls the relative contribution of the two terms. The value of $f$ is
+chosen at each centre-of-mass energy by maximising the lepton-pairing efficiency, defined as
+the fraction of signal events in which the selected $W$-candidate leptons
+match the generator-level leptons from the $WW^*$ system.\footnote{The
+$W$-candidate leptons are matched, rather than the $Z$-candidate leptons,
+as the lepton pair is generated inclusively, with no intermediate
+$Z$ boson recorded in the generator-level event history.}
+The pairing efficiency as a function of $f$ is shown in
+Figure~\ref{fig:pairing-eff}. At 240~GeV, the combined efficiency has a broad maximum around
+$f=0.2$--$0.4$, and $f=0.4$ is adopted. At 365~GeV, the efficiency decreases
+with $f$ in the muon channel but increases with $f$ in the electron channel,
+where the $ZZ$-fusion contribution has no $Z\to ee$ resonance and the
+$m_{\ell\ell}$ term can favour incorrect pairings. The combined efficiency is
+highest for $f=1.0$, and this value is adopted. The pairing at 365~GeV then
+depends only on the recoil mass, $\chi^2_{365}=(m_{\mathrm{rec}}-m_H)^2$, which
+also enables the suppression of the $ZZ$-fusion contribution discussed in
+Section~\ref{sec:zz-fusion}.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}{0.75\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{240/pairing_eff/pairing_chi2_optimization.pdf}
+    \caption{$\sqrt{s}=240$~GeV}
+    \label{fig:pairing-eff-240}
+  \end{subfigure}
+
+  \vspace{0.5em}
+
+  \begin{subfigure}{0.75\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{365/pairing_eff/pairing_chi2_optimization.pdf}
+    \caption{$\sqrt{s}=365$~GeV}
+    \label{fig:pairing-eff-365}
+  \end{subfigure}
+  \caption{Lepton-pairing efficiency as a function of the recoil-mass weight
+  $f$ in the pairing $\chi^2$ of Eq.~(\ref{eq:chi2}) at (a)
+  $\sqrt{s}=240$~GeV and (b) $\sqrt{s}=365$~GeV, for the combined signal
+  (circles) and separately for the electron (squares) and muon (triangles)
+  channels.}
+  \label{fig:pairing-eff}
+\end{figure}
+
+Events can be divided into six flavour categories according to the flavours
+of the $Z$- and $WW^*$-candidate leptons. Since the event kinematics and
+signal-to-background ratios are similar across these categories, the
+analysis is performed inclusively in lepton flavour.
+
+\subsection{\texorpdfstring{$ZZ$-fusion contribution at
+  $\sqrt{s}=365$~GeV}{ZZ-fusion contribution at sqrt(s) = 365 GeV}}
+\label{sec:zz-fusion}
+
+At 365~GeV, the $e^+e^-\to e^+e^-H$ final state receives contributions from
+Higgsstrahlung, $ZZ$ fusion and their interference, while
+$e^+e^-\to\mu^+\mu^-H$ proceeds only through Higgsstrahlung.
+% Original wording (process cross sections, before the W -> e/mu requirement):
+% The
+% $H\to WW^*$ cross sections are 1.590~fb in the electron channel and
+% 0.9007~fb in the muon channel. Assuming lepton universality for the \ZH
+% contribution, their difference, 0.689~fb, corresponds to the
+% $ZZ$-fusion-plus-interference contribution.
+Before the event selection, the expected yields are 230 events in the electron
+channel and 130 in the muon channel. Assuming lepton universality for the
+\ZH contribution, their difference, approximately 100 events, corresponds to
+the $ZZ$-fusion-plus-interference contribution. Its kinematic distributions are
+therefore obtained by subtracting the muon-channel distributions from the
+electron-channel ones,
+\begin{equation}
+  \left(e^+e^-\to e^+e^-H\right)-\left(e^+e^-\to\mu^+\mu^-H\right).
+\end{equation}
+
+When the 240~GeV pairing configuration, $f=0.4$, is applied at 365~GeV, the
+$m_{\ell\ell}$~term in the pairing $\chi^2$ of Eq.~(\ref{eq:chi2}) pulls
+nonresonant electron pairs, including those of the
+$ZZ$-fusion-plus-interference component, towards $m_Z$, as shown in
+Figure~\ref{fig:zz-fusion-mll-f04}. With the adopted $f=1.0$, the $m_{\ell\ell}$~term is
+removed from the pairing metric. The resonant \ZH contribution then remains
+concentrated around $m_Z$, whereas most of the $ZZ$-fusion-plus-interference
+component is reconstructed at larger dilepton masses
+(Figure~\ref{fig:zz-fusion-mll-f10}). Consequently, the
+requirement $m_{\ell\ell}<111$~GeV rejects approximately 95\% of this
+component while retaining approximately 89\% of the \ZH signal.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{365/medium3_full_iso-3.0_20261018_130921/VBF/VBF_zll_m_cut4.pdf}
+    \caption{$f=0.4$}
+    \label{fig:zz-fusion-mll-f04}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{365/medium3_full_chi2-1.0_iso-3.0_20261018_110133/VBF/VBF_zll_m_cut4.pdf}
+    \caption{$f=1.0$}
+    \label{fig:zz-fusion-mll-f10}
+  \end{subfigure}
+  \caption{Dilepton invariant-mass distributions at $\sqrt{s}=365$~GeV
+  obtained with the (a) $f=0.4$ and (b) $f=1.0$ pairing. The electron channel
+  (solid line), the muon-channel \ZH reference (dashed line) and their
+  difference, corresponding to the $ZZ$-fusion-plus-interference component
+  (dotted line), are shown.}
+  \label{fig:zz-fusion-mll}
+\end{figure}
+
+\subsection{Kinematic selection}
+\label{sec:kinematic-selection}
+
+Kinematic requirements are applied
+to enhance the Higgsstrahlung signal relative to the backgrounds. At
+240~GeV, the dilepton system is required to satisfy
+$|m_{\ell\ell}-m_Z|<15$~GeV and $20<p_{\ell\ell}<70$~GeV, and the recoil mass
+to lie around the expected Higgs-boson mass peak,
+$120<m_{\mathrm{rec}}<145$~GeV. The missing momentum is required to lie within
+the tracker acceptance, $|\cos\theta_{\mathrm{miss}}|<0.98$, where
+$\theta_{\mathrm{miss}}$ is its polar angle, and the missing energy to satisfy
+$20<\Emiss<120$~GeV, consistent with the two escaping neutrinos.
+The $WW^*$ system is required to satisfy
+$60<m_{WW^*}<135$~GeV, and the angular separation between the $W$-candidate
+leptons $\Delta R(\ell_{W1},\ell_{W2})>0.25$, which reduces the \WW
+background.
+
+At 365~GeV, the requirements are adapted to the larger boosts and to the
+\ttbar background: $|m_{\ell\ell}-m_Z|<20$~GeV, $35<p_{\ell\ell}<155$~GeV,
+$115<m_{\mathrm{rec}}<230$~GeV, $|\cos\theta_{\mathrm{miss}}|<0.98$,
+$20<\Emiss<180$~GeV, $m_{WW^*}>50$~GeV and
+$0.1<\Delta R(\ell_{W1},\ell_{W2})<4.0$. Two further requirements are added:
+$\Delta R(\ell_{Z1},\ell_{Z2})<3.0$, which reduces the \WW background, and
+$\Delta R(Z\to\ell\ell,WW^*)>3.0$ between the dilepton and $WW^*$ systems,
+which suppresses the remaining \ttbar background. The kinematic selection at
+both centre-of-mass energies is summarised in Table~\ref{tab:selections}.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Kinematic selection requirements at the two centre-of-mass
+  energies, applied after the preselection and lepton pairing. A dash
+  indicates that no requirement is applied.}
+  \label{tab:selections}
+  \begin{tabular}{lcc}
+    \toprule
+    Selection & 240~GeV & 365~GeV \\
+    \midrule
+    $m_{\ell\ell}$ [GeV] & $76$--$106$ & $71$--$111$ \\
+    $p_{\ell\ell}$ [GeV] & $20$--$70$ & $35$--$155$ \\
+    $m_{\mathrm{rec}}$ [GeV] & $120$--$145$ & $115$--$230$ \\
+    $\lvert\cos\theta_{\mathrm{miss}}\rvert$ & $<0.98$ & $<0.98$ \\
+    $E_{\mathrm{miss}}$ [GeV] & $20$--$120$ & $20$--$180$ \\
+    $m_{WW^*}$ [GeV] & $60$--$135$ & $>50$ \\
+    $\Delta R(\ell_{W1},\ell_{W2})$ & $>0.25$ & $0.1$--$4.0$ \\
+    $\Delta R(\ell_{Z1},\ell_{Z2})$ & --- & $<3.0$ \\
+    $\Delta R(Z\to\ell\ell,WW^*)$ & --- & $>3.0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The expected signal and background yields after each requirement are shown in
+Figure~\ref{fig:cutflows}, and the corresponding cutflow tables are given in
+Appendix~\ref{app:cutflows}. At 240~GeV, the total signal efficiency is
+approximately 76\%, while the overall background efficiency is
+$3.7\times10^{-6}$. For \lumiab{10.8}, this corresponds to expected signal ($S$)
+and background ($B$) yields of 1157 and 715 events, respectively, giving a
+statistical significance $S/\sqrt{S+B}\approx26.7$. At 365~GeV, where the signal includes
+the $ZZ$-fusion-plus-interference contribution in the electron channel, the
+selection retains approximately 48\% of the signal (66\% of its \ZH
+component), while the overall background efficiency is $5.1\times10^{-6}$.
+For \lumiab{3.12}, this corresponds to expected signal and background yields
+of 174 and 195 events, respectively, giving $S/\sqrt{S+B}\approx9.1$.
+After the full selection, the background at 240~GeV consists of \ZZ (88\%)
+and \WW (12\%) events. At 365~GeV, \ZZ remains dominant (74\%), while
+\WW and \ttbar account for 19\% and 7\% of the selected background,
+respectively.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}{0.65\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{240/loose_full_20260807_071945/ll/cutFlow.pdf}
+    \caption{$\sqrt{s}=240$~GeV}
+    \label{fig:cutflow-240}
+  \end{subfigure}
+
+  \vspace{0.5em}
+
+  \begin{subfigure}{0.65\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{365/medium3_full_chi2-1.0_iso-3.0_20261018_110133/ll/cutFlow.pdf}
+    \caption{$\sqrt{s}=365$~GeV}
+    \label{fig:cutflow-365}
+  \end{subfigure}
+  \caption{Expected signal and background yields after each successive
+  selection requirement at (a) $\sqrt{s}=240$~GeV and (b) $\sqrt{s}=365$~GeV.}
+  \label{fig:cutflows}
+\end{figure}
+
+The recoil-mass and \mWW distributions after the full selection are shown in
+Figure~\ref{fig:higgs-mass}. The signal recoil-mass distribution has a
+pronounced high-mass tail at both centre-of-mass energies: initial-state radiation and
+beamstrahlung reduce the effective collision energy below the nominal
+$\sqrt{s}$ used in Eq.~(\ref{eq:recoil-mass}), shifting the reconstructed
+recoil mass upwards. Furthermore, the peak is broader at 365~GeV, where the more energetic
+$Z$-candidate leptons are measured with a larger absolute momentum
+uncertainty~\cite{Eysermans:2026abl}. The \mWW distribution has a pronounced
+tail below the Higgs-boson mass, since the two-neutrino system generally has a
+nonzero invariant mass but is reconstructed as massless.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{240/loose_full_20260807_071945/ll/zll_recoil_m.pdf}
+    \caption{$m_{\mathrm{rec}}$, $\sqrt{s}=240$~GeV}
+    \label{fig:recoil-240}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{365/medium3_full_chi2-1.0_iso-3.0_20261018_110133/ll/zll_recoil_m.pdf}
+    \caption{$m_{\mathrm{rec}}$, $\sqrt{s}=365$~GeV}
+    \label{fig:recoil-365}
+  \end{subfigure}
+
+  \begin{subfigure}{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{240/loose_full_20260807_071945/ll/WW_mass.pdf}
+    \caption{$m_{WW^*}$, $\sqrt{s}=240$~GeV}
+    \label{fig:mww-240}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{365/medium3_full_chi2-1.0_iso-3.0_20261018_110133/ll/WW_mass.pdf}
+    \caption{$m_{WW^*}$, $\sqrt{s}=365$~GeV}
+    \label{fig:mww-365}
+  \end{subfigure}
+  \caption{Distributions of the recoil mass (top) and of the reconstructed
+  $WW^*$-system mass (bottom) after the full event selection at
+  $\sqrt{s}=240$~GeV (left) and $\sqrt{s}=365$~GeV (right).}
+  \label{fig:higgs-mass}
+\end{figure}
+
+\FloatBarrier

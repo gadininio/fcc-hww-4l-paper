@@ -48,8 +48,9 @@
 
 ## Figure and table decisions (agreed 2026-12-06)
 - Dropped: the Higgs-production cross-section table (note Table 1), the MC sample table
-  (note Table 7, App. A) and the selection-cuts table (note Table 2); their content goes into the text.
-- Kept: the BDT input-variable table (note Table 5) and the precision-summary table (note Table 6). Dropped: the Higgs-production and background Feynman diagrams.
+  (note Table 7, App. A); their content goes into the text.
+- Kept: the selection-cuts summary table (note Table 2; restored 2026-12-07 on request, may be
+  removed later), the BDT input-variable table (note Table 5) and the precision-summary table (note Table 6). Dropped: the Higgs-production and background Feynman diagrams.
   Dropped: any "scope and limitations" paragraph.
 - Added: one Feynman diagram of the ZH signal with the fully leptonic final state
   (Z→ℓℓ, H→WW*→ℓνℓν), adapted from the note's Higgsstrahlung TikZ diagram.
@@ -63,8 +64,10 @@
   generator level to retain events in which both W bosons decay to an electron or a muon".
   Do not claim the 240 GeV samples were inclusive. Do not quote per-sample generated cross
   sections or filter efficiencies (44% / 4.6%); quote only the effective signal cross sections
-  (0.137 / 0.083 fb). The 365 GeV values 1.590 / 0.9007 / 0.689 fb appear only in the ZZ-fusion
-  subsection, as process cross sections.
+  (0.137 / 0.083 fb). The 365 GeV process cross sections 1.590 / 0.9007 / 0.689 fb are
+  not quoted (decided 2026-12-07; kept only as a comment in sections/selections.tex); the ZZ-fusion
+  subsection instead uses the expected pre-selection yields from the cutflow (eeH 230, μμH 130,
+  difference ≈100 events).
 
 ## Style
 - Journal-paper register: a stronger introduction and motivation than the note,
@@ -82,6 +85,10 @@
 - Terminology: "stage" refers only to FCC-ee as the electron–positron stage of the FCC.
   For the energy points, say FCC-ee "operates/is planned to operate at √s = 240/365 GeV",
   "the 240 GeV run/dataset", never "the 240 GeV stage".
+- Never use "energy"/"energies" alone for √s: write "centre-of-mass energy" (e.g. "at each
+  centre-of-mass energy", "at both centre-of-mass energies") or "at 240/365 GeV" (decided 2026-12-07).
+- Use \approx (not \simeq) for approximate values (decided 2026-12-08). S/B is not quoted;
+  S/√(S+B) is quoted after the selection.
 - Consistent use of units. The note does not use siunitx (it writes `240~GeV`), so units
   follow the note's plain style.
 
