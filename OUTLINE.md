@@ -83,7 +83,7 @@ Planned floats: 7 figures and 3 tables in the body, plus 2 tables in Appendix A 
 
 ## 8. Conclusions — `sections/conclusions.tex`
 - Short summary of method and results; outlook: multiclass classifier with dedicated
-  ZZ-fusion samples, b-jet veto at 365 GeV. [sec conclusions, sec results]
+  ZZ-fusion samples only (b-jet veto left out, decided 2026-12-08). [sec conclusions, sec results]
 
 ## Appendix A. Cutflow tables — `appendices/app_cutflows.tex`
 - 240 and 365 GeV cutflows: yields only (no S/√(S+B) column, no per-cut efficiencies in
