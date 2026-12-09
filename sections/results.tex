@@ -1,6 +1,102 @@
 % results
-% Section file (to be written).
+% Source: note sections/results.tex. The paragraph on WW/ttbar at high BDT score and the
+% ZZ-only vs all-background fits comes from the end of note sections/multivariate_analysis.tex.
 \section{Statistical analysis and results}
 \label{sec:results}
 
-% TODO: not written yet.
+The trained classifiers are applied to the full analysis samples, and the
+resulting BDT score distributions at the two centre-of-mass energies are shown
+in Figure~\ref{fig:bdt-scores}. The \ZZ background is concentrated at low
+score values, while the \WW and \ttbar backgrounds, which are not included in
+the training, tend to populate higher-score bins. All background processes
+are included as templates in the fit; fits including only the \ZZ background
+give very similar expected precision, showing that the absence of the other
+processes from the training does not degrade the sensitivity.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{240/sel0/mva_score_ZH_nostack_log.pdf}
+    \caption{$\sqrt{s}=240$~GeV}
+    \label{fig:bdt-score-240}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{365/sel0/mva_score_ZH_nostack_log.pdf}
+    \caption{$\sqrt{s}=365$~GeV}
+    \label{fig:bdt-score-365}
+  \end{subfigure}
+  \caption{BDT score distributions of the signal and background processes in
+  the full analysis samples at (a) $\sqrt{s}=240$~GeV and (b)
+  $\sqrt{s}=365$~GeV, shown on a logarithmic vertical scale.}
+  \label{fig:bdt-scores}
+\end{figure}
+
+The score distributions are used in a binned maximum-likelihood fit,
+implemented with CMS Combine (version 9.2.1)~\cite{CMS:2024onh}, to extract
+the expected precision on the signal strength $\mu$, defined as the ratio of
+the measured \xsHWW to its Standard Model expectation. In the likelihood, $\mu$ scales the
+complete signal template, including the residual
+$ZZ$-fusion-plus-interference contribution in the electron channel at
+365~GeV. The expected precision is evaluated on an Asimov dataset with
+$\mu=1$ and extracted from the covariance matrix of the fit. With the leptonic
+branching fractions and the signal efficiency treated as fixed inputs, the
+relative uncertainty $\Delta\mu/\mu$ directly represents the expected
+relative precision on \xsHWW.
+
+The statistical uncertainties arising from the finite size of the simulated
+samples are included using the \texttt{autoMCStats} procedure of Combine,
+together with a 1\% systematic uncertainty on the total background
+normalisation. The latter is modelled by a log-normal nuisance parameter,
+correlated across the BDT-score bins but uncorrelated between the two
+centre-of-mass energies. The impact of these uncertainties on the final
+precision is negligible at both centre-of-mass energies, and the
+measurements are therefore statistically limited.
+
+The expected precision on \xsHWW is \errTwo at 240~GeV and \errTh at
+365~GeV. Table~\ref{tab:precision} compares these values with the ultimate
+precisions introduced in Section~\ref{sec:samples}, corresponding to
+relative degradations of \errTwoDiff and \errThDiff, respectively. The weaker
+precision at 365~GeV reflects the smaller signal sample, resulting from the
+lower integrated luminosity and \ZH production cross section. Furthermore, the $f=1.0$ pairing
+followed by the $m_{\ell\ell}$ requirement used to suppress the
+$ZZ$-fusion-plus-interference contribution reduces the \ZH signal acceptance
+and thus contributes to the degradation at 365~GeV.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Expected relative precision on \xsHWW compared with the ultimate
+  precision, defined assuming full signal acceptance and no background
+  contribution. The degradation is quoted relative to the ultimate
+  precision.}
+  \label{tab:precision}
+  \begin{tabular}{lccc}
+    \toprule
+    $\sqrt{s}$ [GeV] & Expected precision & Ultimate precision & Relative degradation \\
+    \midrule
+    240      & \errTwo  & \errTwoU  & \errTwoDiff \\
+    365      & \errTh   & \errThU   & \errThDiff \\
+    \midrule
+    Combined & \errComb & \errCombU & \errCombDiff \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Assuming the uncertainties on the production cross sections to be
+negligible, the two statistically independent datasets are combined 
+in a simultaneous fit to the 240 and 365~GeV BDT-score distributions, using a
+common signal strength. The combined fit yields an expected precision of
+\errComb, compared with an ultimate precision of \errCombU, corresponding to a
+degradation of \errCombDiff. The combination is dominated by the more precise
+240~GeV measurement, and the 365~GeV dataset improves the expected precision
+by approximately 6\% relative to the 240~GeV result.
+
+When combined with the existing FCC-ee projections for \xsHWW at
+$\sqrt{s}=240$~GeV discussed in Section~\ref{sec:introduction}, assuming
+statistically independent measurements and neglecting correlations between
+their uncertainties, the result presented here improves the expected
+combined precision by approximately 3.4\%, yielding a precision of about
+0.8\%.
+
+\FloatBarrier

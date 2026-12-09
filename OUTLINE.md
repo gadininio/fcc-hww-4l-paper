@@ -67,13 +67,14 @@ Planned floats: 7 figures and 3 tables in the body, plus 2 tables in Appendix A 
   No training-event counts. [sec multivariate_analysis, App multivariate_classification]
 - **Table 2**: input variables (as in the note). Leading inputs m_WW* and m_ℓW1ℓW2 (plus
   ΔR(ℓW1,ℓW2) at 365 GeV); AUC ≈ 99%; no significant overtraining (text only, no figure).
-- WW and tt̄ not in training; fits with ZZ-only vs all backgrounds give similar precision.
 
 ## 7. Statistical analysis and results — `sections/results.tex`
 - Binned likelihood fit to the BDT score (CMS Combine 9.2.1 — citation missing, TODO); μ
   definition; Asimov dataset with μ = 1; autoMCStats; 1% log-normal background normalisation,
   uncorrelated between energies; impact negligible. [sec results]
 - **Fig. 7**: BDT score on the full analysis samples (2 panels).
+- WW and tt̄ not in training (high scores); fits with ZZ-only vs all backgrounds give similar
+  precision (moved here from §6).
 - **Table 3**: expected vs statistical-only precision and degradation: 3.09/2.60 (19%),
   7.33/6.20 (18%), combined 2.90/2.40 (21%). 365 GeV is weaker because of the lower luminosity
   and cross section, and the f = 1.0 pairing plus the m_ℓℓ cut reduce ZH acceptance

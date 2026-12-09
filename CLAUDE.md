@@ -87,8 +87,9 @@
   "the 240 GeV run/dataset", never "the 240 GeV stage".
 - Never use "energy"/"energies" alone for √s: write "centre-of-mass energy" (e.g. "at each
   centre-of-mass energy", "at both centre-of-mass energies") or "at 240/365 GeV" (decided 2026-12-07).
-- Use \approx (not \simeq) for approximate values (decided 2026-12-08). S/B is not quoted;
-  S/√(S+B) is quoted after the selection.
+- Use \approx (not \simeq) for approximate values (decided 2026-12-08). After the selection, both
+  S/B (1.62 / 0.90) and S/√(S+B) are quoted in Section 5 (S/B restored 2026-12-08); Section 7 does not
+  repeat it (the reasons 240 GeV is more precise are given once, in the single-energy results).
 - Consistent use of units. The note does not use siunitx (it writes `240~GeV`), so units
   follow the note's plain style.
 
