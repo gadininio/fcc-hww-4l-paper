@@ -32,13 +32,16 @@
         (zdec) -- [fermion] (zlm),
         (zdec) -- [anti fermion] (zlp),
         (hzz) -- [scalar, edge label'=\(H\)] (hdec),
-        (hdec) -- [boson, edge label=\(W\)] (wp),
-        (hdec) -- [boson, edge label'=\(W^*\)] (wm),
+        (hdec) -- [boson] (wp),
+        (hdec) -- [boson] (wm),
         (wp) -- [anti fermion] (wplep),
         (wp) -- [fermion] (wpnu),
         (wm) -- [fermion] (wmlep),
         (wm) -- [anti fermion] (wmnu),
       };
+      % W labels placed by hand: the automatic edge labels sat too far from the short W lines.
+      \node[anchor=west] at (1.12,-0.42) {\(W^+\)};
+      \node[anchor=west] at (1.12,-1.76) {\(W^{*-}\)};
     \end{feynman}
   \end{tikzpicture}
   \caption{Leading-order Feynman diagram of the signal process,
